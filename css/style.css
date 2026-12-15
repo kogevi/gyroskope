@@ -1,0 +1,1147 @@
+html{
+    box-sizing: border-box;
+}
+		
+*, *:before, *:after {
+    box-sizing: inherit;
+}
+
+/*{
+    outline: 1px solid red;
+}*/
+
+html, body{
+    /*Estils obligatoris perquè Scroll Magic funcioni bé */
+    /*Així aconseguim que els càlculs es facin sobre tota l'alcada del viewport*/
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 400;
+    margin: 0 auto;
+}
+
+
+.all-loader{
+	position: fixed;
+    pointer-events: none;
+    
+	left: 0px;
+	top: 0px;
+	width: 100%;
+	height: 100%;
+	z-index: 9999;
+}
+
+.loader{
+    position: relative;
+    z-index: 10000;
+    width: 100%;
+	height: 100%;
+}
+
+#imago{
+    position: relative;
+    transform-origin: top left;
+}
+
+/*#imago{
+    position: fixed;
+    z-index: 9;
+	
+    width: 170px;
+	height: 170px;
+    left: 20px;
+    top: 20px;
+}*/
+
+.fons-negre-2{
+    position: fixed;
+    z-index: 8;
+    width: 100%;
+    height: 100vh;
+    background-color: #E7435F;
+}
+
+
+/*menu de navegacio*/
+
+nav{
+    z-index: 12000;
+    font-size: 1.6rem;
+    top: 0;
+    right: 0;
+    color: white;
+    position: fixed;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -o-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+
+#navbar-cont{
+    width: 100%;
+    height: 50px;
+}
+
+#navbar{
+    margin: 10px 0 0 0;
+    position: absolute;
+    color: #E7435F;
+    font: 400 32px/36px 'IBM Plex Sans', sans-serif;
+    letter-spacing: 2px;
+    right: 0;
+    bottom: 0;
+    cursor: pointer;
+    top: 0;
+    padding: 0 1rem 2rem 2rem;
+    text-align: center;
+    
+}
+
+#list-cont{
+    display: none;
+    margin-left: 0;
+    padding-left: 0;
+    list-style-type: none;
+    line-height: 3.6rem;
+}
+
+#list-cont li{
+    margin-left: 0;
+    padding-left: 0;
+    text-align: center;
+    cursor: pointer;
+}
+
+/*
+  1.josefin
+  2.table with diferent font weights
+  3.use of typeface. posters
+  4.list of font weights
+  5.zigzag wall. gyroscopy
+  6.list of glyphs. latin alphabet
+  7.use of typeface. other objects
+  8.vectors of glyphs
+  9.family tester
+*/
+
+
+/*contingut*/
+
+main{
+    margin: 150px auto 0 auto;
+    padding: 0;
+    overflow: hidden;
+}
+
+main::selection{
+    background: #E7435F;
+    color: white;
+}
+
+header{
+    width: 100%;  
+}
+
+#logo{
+    position: fixed;
+    z-index: 1001;
+    width: 100%;
+    height: 85px;
+    left: -50vw;
+    top: 10px;
+}
+
+#fs{
+    position: fixed;
+    z-index: 1000;
+    left: -50vw;
+    top: 10px;
+    /*width: 100%;*/
+    height: 85px;
+    margin-top: 10px;
+}
+
+section, footer{
+    display: flex;
+    flex-direction: column;
+}
+
+
+#sec1{
+    /*background-color: chartreuse;*/
+}
+
+.tab-dfw-1{
+    height: 300px; 
+    font-size: 7.2rem;
+}
+
+.tab-dfw-2{
+    height: 200px;
+}
+
+
+#sec2{
+    /*background-color: coral;*/
+}
+
+/*Font weights*/
+
+.thin, .thin-i, .light, .light-i, .regular, .italic, .semibold, .semibold-i, .bold, .bold-i{
+  font-family: 'Josefin Sans', sans-serif;
+}
+
+.thin.slab, .thin-i.slab, .light.slab, .light-i.slab, .regular.slab, .italic.slab, .semibold.slab, .semibold-i.slab, .bold.slab, .bold-i.slab{
+  font-family: 'Josefin Slab', sans-serif;
+}
+
+.xxxii {font-size: 3.2rem;}
+
+.thin{font-weight: 100}
+
+.thin-i{
+    font-weight: 100;
+    font-style: italic;
+}
+
+.light{
+    font-weight: 300;
+}
+
+.light-i{
+    font-weight: 300;
+    font-style: italic;
+}
+
+.regular{
+    font-weight: 400;
+}
+
+.italic{
+    font-weight: 400;
+    font-style: italic;
+}
+
+.semibold{
+    font-weight: 600;
+}
+
+.semibold-i{
+    font-weight: 600;
+    font-style: italic;
+}
+
+.bold{
+    font-weight: 700;
+}
+
+.bold-i{
+    font-weight: 700;
+    font-style: italic;
+}
+
+#sec3{
+    /*background-color: peachpuff;*/
+}
+
+.posters-street{
+    display: flex;
+    flex-wrap: wrap;
+    height: auto;
+}
+
+.poster-street-outside{
+    display: flex;
+}
+
+.poster-street{
+    width:100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+
+#sec4{
+    /*background-color: gold;*/
+}
+
+#sec5{
+    /*background-color: darkorange;*/
+}
+
+/* ZigZag Gyroscopy */
+
+#icon-m-gyroscopy{
+    display: flex;
+    justify-self: center;
+    padding-bottom: 10px;
+}
+
+#relief{
+    background-image: url(../svg/relief.svg);
+    width:100%;
+    height: 180vw;
+    background-size: cover;
+}
+
+/* - */
+
+#sec6{
+    /*background-color: aquamarine;*/
+}
+
+.divtr{
+    border: 1px solid #dcc1a8;
+}
+
+.divtc{
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #dcc1a8;
+}
+
+.h200{
+    height: 20rem;
+}
+
+
+.tables{
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+}
+
+.outside-table{
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0;
+}
+
+table{
+    border: 0;
+    table-layout: fixed;
+    border: 1px solid #dcc1a8;
+    border-collapse: collapse;
+    border-spacing: 0;
+    color: #E7435F;
+}
+
+th, td {
+    border: 1px solid #dcc1a8;
+    box-sizing: border-box;
+    padding: 0;
+    text-align: center;
+    vertical-align: middle;
+}
+
+
+table tr td, form > table tr td{
+    font-size: 1.6rem;
+    line-height: 2.2;
+}
+
+
+.tableh3-l, .tableh3-r{
+    vertical-align: bottom;
+}
+
+.tableh3-l h3, .tableh3-r h3, form > .tableh3-l h3{
+    position: absolute;
+    transform-origin: top left;
+    padding: 0.88rem 0 0 0.88rem;
+    
+    height: 50px;
+    font-size: 1.6rem;
+    line-height: 1.76rem;
+    font-weight: 600;
+    text-align: left;
+
+    color: black;
+}
+
+.tableh3-l h3{
+    transform: rotate(-90deg);
+}
+
+.tableh3-r h3{
+    transform: rotate(90deg);
+}
+
+.non-border{
+    border-style: none;
+}
+
+.non-border-bottom{
+    border-bottom: 1px solid transparent;
+}
+
+.c1{
+    width: 16.666%;
+}
+
+
+.c2{
+    width: 33.333%;
+}
+
+.c3{
+    width: 50%;
+}
+
+.c4{
+    width: 66.666%;
+}
+
+.c5{
+    width: 83.333%;
+}
+
+#sec7{
+    /*background-color: hotpink; height: calc(100vw - 50px);*/
+}
+
+#clock{
+    display: flex;
+    width: 100vw;
+    left: -10px;
+    background-size: cover;
+    background-image: url('../svg/clock.svg');
+    
+}
+
+#broadway-station{
+    width: 100%;
+    position: relative;
+}
+
+.padre {
+    width: 40vw;
+    height: 40vw;
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.hijo1{
+    width: 2%;
+    height: 70%;
+    background: #E7435F;
+    position: absolute;
+    display: flex;
+    bottom: 30%;
+    transform-origin: 50% 75%;
+    z-index: 10;
+}
+
+.hijo2{
+    width: 4%;
+    height: 70%;
+    background: #6887C3;
+    position: absolute;
+    display: flex;
+    bottom: 30%;
+    transform-origin: 50% 75%;
+}
+
+.hijo3{
+    width: 4%;
+    height: 50%;
+    background: #3F619D;
+    position: absolute;
+    display: flex;
+    bottom: 35%;
+    transform-origin: 50% 75%;
+}
+
+
+
+
+/*Family tester*/
+
+#sec9{
+    /*background-color: navajowhite;*/
+}
+
+.pangrams, .mjss{width: 100%}
+        
+.pangrams{
+    
+    overflow: hidden;
+}
+
+.mjss{position: absolute; max-width: 1200px;}
+
+.mjs{
+    float: left;
+    position: relative;
+    width: 50%;
+    height: 220px;
+}
+
+.pangram{
+    width: 20000px;
+}
+
+.foot{
+    display: block;
+    margin-top: 0.5rem;
+    text-align: right;
+}
+        
+#pangram1{font-size: 14px;}
+#pangram2{font-size: 18px;}
+#pangram3{font-size: 24px;}
+#pangram4{font-size: 36px;}
+#pangram5{font-size: 48px;}
+#pangram6{font-size: 72px;}
+#pangram7{font-size: 112px;}
+#pangram8{font-size: 181px;}
+#pangram9{font-size: 233px;}
+#pangram10{font-size: 377px;}
+
+#sec10{
+    /*background-color: crimson;*/
+}
+
+#title10{
+    
+}
+
+.sec-cont{
+    display: flex;
+    width: 80%;
+    
+}
+
+h1, h2, h3, p{margin:auto}
+
+h2, span, select, ul li, #navbar{
+    font-family: 'IBM Plex Sans', sans-serif;
+}
+
+h1{
+   font-family: 'Josefin Sans', sans-serif; 
+   color: #E7425F;
+}
+
+.sans{font-family: 'Josefin Sans', sans-serif;}
+
+.slab{font-family: 'Josefin Slab', sans-serif;}
+
+h3{
+   font-size: 2.4rem;
+}
+    
+p{
+   font-size: 1.4rem;
+    padding-bottom: 1.4rem;
+
+}
+
+/* Títols */
+
+
+.titulbox > h2{
+   opacity:0;
+   font-weight: 700;
+   font-size: 2.6rem;
+   position: absolute;
+   transform-origin: bottom right;
+   text-align: left;
+}
+
+section, footer{
+   position: relative; 
+   /*padding: 0 5.694rem 5.694rem;*/
+}
+
+section{margin: 5rem 0px}
+
+footer{margin: 0}
+
+.footer-father{display: flex; flex: 1; flex-direction: column;}
+
+.footer-child{margin-top: auto; height: 60px;}
+
+#sec10, #sec2-buy, #sec3-buy{
+    height: 100vh;
+}
+
+/**/
+
+.mayusculas {
+    text-transform: uppercase;
+}
+    
+.versalitas{
+    font-feature-settings: 'smcp' on;
+}
+
+.alfabeto{
+    font-size: 72px;
+    margin: 5px 0;
+}
+
+/*Select with new style*/
+
+
+select, .optionsForTypes{
+   font: 400 16px/21px 'IBM Plex Sans', sans-serif;
+   color: #E7435F;
+   background-color: #fff;
+   border: 1px solid #dcc1a8; 
+   overflow: hidden;
+   padding: 10px 15px;
+   margin-bottom: 20px;
+   text-overflow: ellipsis;
+}
+
+
+/**/
+
+
+/*the container must be positioned relative:*/
+.custom-select {
+  
+  position: relative;
+  font: 400 1.3rem/1.6rem 'IBM Plex Sans', sans-serif;
+  padding: 0 0 1rem 1rem;
+  bottom: 0;
+}
+.custom-select select {
+  display: none; /*hide original SELECT element:*/
+}
+.select-selected {
+  background-color: #dcc1a8;
+}
+/*style the arrow inside the select element:*/
+.select-selected:after {
+  position: absolute;
+  content: "";
+  top: 14px;
+  right: 10px;
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  border-color: #fff transparent transparent transparent;
+}
+/*point the arrow upwards when the select box is open (active):*/
+.select-selected.select-arrow-active:after {
+  border-color: transparent transparent #fff transparent;
+  top: 7px;
+}
+/*style the items (options), including the selected item:*/
+.select-items div,.select-selected {
+  color: #ffffff;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-color: transparent transparent rgba(0, 0, 0, 0.1) transparent;
+  cursor: pointer;
+  user-select: none;
+}
+/*style items (options):*/
+.select-items {
+  position: absolute;
+  background-color: #dcc1a8;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 99;
+}
+/*hide the items when the select box is closed:*/
+.select-hide {
+  display: none;
+}
+.select-items div:hover, .same-as-selected {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+
+button{
+    background-color: #E7435F;
+    color: white;
+    border: none;
+    font: 400 3.6rem/3.8rem 'Josefin Sans', sans-serif;
+    cursor: pointer;
+    width: 10rem;
+    height: 10rem;
+    transition: border-bottom-right-radius 0.5s;
+}
+
+button:hover{
+	border-bottom-right-radius: 33.333%;
+}
+
+button a{
+    text-decoration: none;
+    color: white;
+    font: 400 3.6rem/3.8rem 'Josefin Sans', sans-serif;
+}
+
+.buttons-outside{
+    display: flex;
+    justify-content: space-evenly;
+    margin-top: 2rem;
+}
+
+.slb-75{
+    width: 75%;
+    margin-top: 10px;
+}
+
+.marginauto{
+    margin:auto;
+}
+
+#price_fixed_outside{
+    position: absolute; 
+    padding-left: 17px; 
+    padding-right: 16px; 
+    margin-left: -12px; 
+    margin-right: 24px; 
+    width: 100%;  
+}
+
+#price_fixed{
+    position: relative;
+    background-color: white;
+    border: 1px solid #dcc1a8;
+    color: #E7435F;
+    z-index: 10;
+    width: 100%;  
+}
+
+#price{
+    font-size: 6.2rem;
+}
+
+#euro{
+    font-size: 2.4rem;
+}
+
+#lesthatzero{
+    font-size: 3.6rem;
+}
+
+.empty{
+    height: 1.6rem;
+    padding: 3rem;
+    line-height: 2.2;
+}
+
+form{
+    width: 100%;
+    position: relative;
+}
+
+#allfonts{
+    position: relative;
+    box-sizing: border-box;
+}
+
+.small-height{
+    height: 3rem;
+}
+
+.checkbox{
+    display: block;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    margin: 1rem;
+    background: white;
+    border: 4px solid #dcc1a8;
+    border-radius: 0;
+    transition: background 0.4s;
+}
+
+
+
+/*.optionsForTypes{
+    display: block;
+    background: white;
+    border: 1px solid black;
+    border-radius: 0;
+    font-size: 1.3rem;
+    margin: 1rem;
+}*/
+
+.selectSomething{
+    display: block;
+    width: 100%;
+    margin: 1rem;
+    font: 400 1.4rem/1.6rem 'IBM Plex Sans', sans-serif;
+}
+
+.pForForm{
+    text-align: left;
+    font: 400 1.4rem/1.6rem 'IBM Plex Sans', sans-serif;
+    margin: 1rem;
+    
+}
+
+.readmore{
+    float: right;
+    margin: 1rem;
+    width: 5rem;
+    height: 5rem;
+    font-size: 1rem;
+    line-height: 1.2rem;
+}
+
+
+
+/* Perque funcioni el plugin slab text s'ha de enganxar al css el codi següent */
+        
+.slabtexted .slabtext
+    {
+    display: -moz-inline-box;
+    display: inline-block;
+    white-space: nowrap;
+    }
+.slabtextinactive .slabtext{
+    display: inline;
+    white-space: normal;
+    font-size: 1em !important;
+    letter-spacing: inherit !important;
+    word-spacing: inherit !important;
+    *letter-spacing: normal !important;
+    *word-spacing: normal !important;
+    }
+.slabtextdone .slabtext
+    {
+    display: block;
+    line-height: 0.9;
+    }
+
+    
+
+/*font-feature-settings*/
+
+
+
+
+/*--RESPONSIVE--*/
+
+/*Versió mobil*/
+
+
+@media only screen and (max-width: 576px){
+
+    html{
+        font-size: 62.5%;
+    }
+    
+    #logo, #fs{
+        margin-left: 75px;
+    }
+
+    .titulbox > h2{
+        top: -40px;   
+    }
+    
+    .titulbox > h2, .titulbox > h2.td-white{
+        color: #E7435F;
+    }
+    
+    .pad{
+        padding: 20px;
+    }
+    
+    .tables{
+        flex-direction: column;
+    }
+    
+    table tr td{
+        width: 16.666%;
+        font-size: 2.4rem;
+        line-height: 12vw;
+    }
+    
+    .posters-street{
+        flex-direction: column;
+    }
+    
+    .poster-street-outside{
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    #icon-m-gyroscopy{
+        width: 65px;
+        height: 67px;
+    }
+    
+    #clock{
+        height: calc(100vw - 50px);
+    }
+    
+    .padre {
+        left: 28.5vw;
+        top: 24vw;
+    }
+
+
+    section, footer{ 
+       margin: 50px 0px;
+       padding: 0 12px 12px;
+    }
+
+    form{
+        position: relative;
+        top: 92px;
+    }
+    
+    #allfonts {
+        width: calc(100% + 10px);
+        margin-left: -5px;
+    }
+
+    .rate{
+        height: 18rem;
+    }
+
+    .rate-3_4{
+        height: 13.5rem;
+    }
+
+    #price_fixed_outside{
+        padding-left: 12px; 
+        padding-right: 28px; 
+        margin-left: -12px; 
+        margin-right: 24px; 
+    }
+
+    #price_fixed{
+        width: 100%;
+
+    }
+
+    .custom-select {
+      width: 360px;
+    }
+    
+    
+}
+
+/*@media only screen and (min-width: 452px) and (max-width: 577px){#logo{/*margin-left: 95px; background:yellow;}}*/
+
+/*Versió tablet*/
+
+@media only screen and (min-width: 577px) and (max-width: 1024px){
+
+    html{
+        font-size: 75%;
+    }
+
+    #logo, #fs{
+        margin-left: 120px;
+    }
+
+
+    .titulbox > h2{
+      line-height: 66.69px;
+      width: 600px;
+      height: 75px;
+      display: inline-block;   
+      text-align: right;
+      
+      -webkit-transform: rotate(-90deg);   
+      transform: rotate(-90deg);
+      
+      left: -520px;
+    }
+    
+    .titulbox > h2{
+        color: #E7435F;
+    }
+    
+    .titulbox > h2.td-white{
+        color: white;
+    }
+    
+    .pad{
+        padding: 0 5.694rem 5.694rem;
+    }
+
+    .tables{
+        flex-direction: row;
+    }
+    
+    
+    table tr td{
+        width: 16.666%;
+        font-size: 2.4rem;
+    }
+    
+    .posters-street{
+        flex-direction: row;
+    }
+    
+    .poster-street-outside{
+        width: 50%;
+        margin-bottom: 10px;
+    }
+    
+    .poster-street{
+        width: 100%;
+    }
+    
+    #icon-m-gyroscopy{
+        width: 54px;
+        height: 56px;
+    }
+    
+    #clock{
+        height: 100vw;
+    }
+    
+    .padre {
+        left: 30.55vw;
+        top: 29vw;
+    }
+
+    form{
+        top: 110px;
+    }
+    
+    #allfonts {
+        width: calc(100% + 12px);
+        margin-left: -6px;
+    }
+
+    .rate{
+        height: 20rem;
+    }
+
+    .rate-3_4{
+        height: 75%;
+    }
+
+    #price_fixed_outside{
+        padding-left: 10px; 
+        padding-right: 126px; 
+        margin-left: -10px; 
+        margin-right: 20px; 
+    }
+
+    .custom-select {
+      width: 110px;
+    }
+
+}
+
+/*Versió escriptori*/
+
+@media only screen and (min-width: 1024px){
+    
+    html{
+        font-size: 90%;
+    }
+
+    #logo, #fs{
+        margin-left: 175px;
+    }
+
+    .titulbox > h2{
+      line-height: 66.69px;
+      width: 600px;
+      height: 75px;
+      display: inline-block;   
+      text-align: right;
+      -webkit-transform: rotate(-90deg);   
+      transform: rotate(-90deg);
+      left: -525px;
+    }
+    
+    .titulbox > h2{
+        color: #E7435F;
+    }
+    
+    .titulbox > h2.td-white{
+        color: white;
+    }
+    
+    .pad{
+        padding: 0 5.694rem 5.694rem;
+    }
+    
+    .tables{
+        flex-direction: row;
+    }
+
+    
+    table tr{
+        height: 50%;
+    }
+    
+    table tr td{
+        width: 16.666%;
+        font-size: 3.6rem;
+        line-height: 2.5;
+    }
+    
+    .posters-street{
+        flex-direction: row;
+    }
+    
+    .poster-street-outside{
+        width: 25%;
+    }
+    
+    #icon-m-gyroscopy{
+        width: 54px;
+        height: 56px;
+    }
+    
+    #clock{
+        height: 100vw;
+    }
+    
+    .padre {
+        left: 30.55vw;
+        top: 29vw;
+    }
+
+    form{
+        top: 132px;   
+    }
+    
+    #allfonts {
+        width: calc(100% + 16px);
+        margin-left: -8px;
+    }
+
+    .rate{
+        height: 18rem;
+    }
+
+    .rate-3_4{
+        height: 13.5rem;
+    }
+
+    #price_fixed_outside{
+        padding-left: 9px; 
+        padding-right: 152px; 
+        margin-left: -10px; 
+        margin-right: 20px; 
+    }
+    
+    .custom-select {
+      width: 200px;
+    }
+
+    
+}

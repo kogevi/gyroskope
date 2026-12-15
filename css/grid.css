@@ -1,0 +1,75 @@
+	/* ------------------------------------------------------------------------------------------ 
+	 * GRID                                
+	 * ------------------------------------------------------------------------------------------ */	
+		
+	
+	/* --- */
+	.full									{ width: 100%; }
+	.half-third, .half, .eight, 
+	.half-quarter, .quarter, .six,
+	.third, .half-third, .full              { vertical-align:top;  display:inline-block; overflow:hidden; padding:0; margin:0; }
+	.quarter                                { width: 25%; }
+	.third                                  { width: 33.333%; }
+	.half-third                             { width: 66.666%; }
+	.half                                   { width: 50%; }
+	.half-quarter                           { width: 75%; }
+	.six                                    { width: 16.666%}
+	.eight                                  { width: 12.5%; }
+	
+	
+	/* --- */
+	.offset-half-quarter                    { margin-left: 75%; }
+	.offset-half-third                      { margin-left: 66.666%; }
+	.offset-half                            { margin-left: 50%; }
+	.offset-third                           { margin-left: 33.333%; }
+	.offset-quarter                         { margin-left: 25%; }
+	.offset-six                             { margin-left: 16.666%; }
+	.offset-eight                           { margin-left: 12.5%; }
+	
+	
+	
+	
+	@media screen and (max-width: 768px) {	
+		.half-third, .half, .six, .eight, 
+		.half-quarter, .quarter,
+		.third, .half-third      { display:block; width:100%!important; }
+		
+		
+		.offset-half-quarter,
+		.offset-half-third,
+		.offset-half,
+		.offset-third,
+		.offset-quarter,
+		.offset-six,
+		.offset-eight             { margin-left: 0; }
+		
+	}
+	
+	
+	/* LARGE DESKTOP*/
+	.show-desktop-large               { display:none; }
+	@media screen and (min-width: 1440px) { 
+		.hide-desktop-large            { display:none!important; }
+		.show-desktop-large            { display:block!important; }
+	}
+	
+	
+	/* DESKTOP*/
+	.show-desktop                { display:none; }
+	@media screen and (min-width: 800px) { 
+		.hide-desktop            { display:none!important; }
+	}
+	
+	
+	/* TABLET */
+	.show-tablet                 { display:none; }
+	@media screen and (min-width: 480px) and (max-width: 800px) { 
+		.show-tablet             { display:block!important; }
+		.hide-tablet             { display:none!important; }
+	}
+	
+	
+	/* MOBILE */
+	@media screen and (max-width: 480px) { 
+		.hide-mobile            { display:none!important; }
+	}
