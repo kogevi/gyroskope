@@ -1,221 +1,215 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <meta charset="utf-8">
-  <title>Gyroscope</title>
-  <meta name="viewport" content="width=device-width, user-scalable=no">
-  <script src="https://cdn.jsdelivr.net/npm/oridomi@1.1.2/oridomi.min.js"></script>  
-  <style>
-      
-      html{
-          box-sizing: border-box;
-      }
-		
-      *, *:before, *:after {
-          box-sizing: inherit;
-      }
-
-      html, body{
-          height: 100%;
-          margin: 0;
-          padding: 0;
-      }
-      
-      #sec5{
-          background-color: white;  
-      }
-      
-      #sec5.td-red{
-          background-color: #E7435F;  
-      }
-      
-      h1, h1.td-white{
-          font-family: sans-serif;
-          font-size: 36px;
-      }
-      
-      h1{
-          color: #E7435F;
-      }
-      
-      h1.td-white{
-          color: white;
-      }
-      
-      span, span.warning{
-          display: flex;
-          font-family: sans-serif;
-      }  
-      
-      #sec5, #padre{
-          display: flex;
-          flex-direction: column;
-          width: 100%;
-          height: 100%;
-      }
-      
-      #hijo{
-          display: flex;
-          width: 400px;
-          height: 100px;
-          color: black;
-          font-family: sans-serif;
-          font-size: 21px;
-      }
-      
-      #relief{
-          z-index: 100;
-          display: flex;
-          background-image: url(svg/relief.svg);
-          width:100%;
-          height: 180vw;
-          background-size: cover;
-      }
-  
+    <meta charset="utf-8">
+    <title>Gyroscope</title>
+    <meta name="viewport" content="width=device-width, user-scalable=no">
+    <script src="https://cdn.jsdelivr.net/npm/oridomi@1.1.2/oridomi.min.js"></script>
+    <style>
+        html{
+              box-sizing: border-box;
+          }
+    		
+          *, *:before, *:after {
+              box-sizing: inherit;
+          }
     
-  </style>    
+          html, body{
+              height: 100%;
+              margin: 0;
+              padding: 0;
+          }
+          
+          #sec5{
+              background-color: white;  
+          }
+          
+          #sec5.td-red{
+              background-color: #E7435F;  
+          }
+          
+          h1, h1.td-white{
+              font-family: sans-serif;
+              font-size: 36px;
+          }
+          
+          h1{
+              color: #E7435F;
+          }
+          
+          h1.td-white{
+              color: white;
+          }
+          
+          span, span.warning{
+              display: flex;
+              font-family: sans-serif;
+          }  
+          
+          #sec5, #padre{
+              display: flex;
+              flex-direction: column;
+              width: 100%;
+              height: 100%;
+          }
+          
+          #hijo{
+              display: flex;
+              width: 400px;
+              height: 100px;
+              color: black;
+              font-family: sans-serif;
+              font-size: 21px;
+          }
+          
+          #relief{
+              z-index: 100;
+              display: flex;
+              background-image: url(svg/relief.svg);
+              width:100%;
+              height: 180vw;
+              background-size: cover;
+          }
+    </style>
 </head>
+
 <body>
-    
-<section id="sec5">
-   <h1>Проверка гироскопа</h1>
-   <div id="padre"></div> 
-</section>
+
+    <section id="sec5">
+        <h1>Проверка гироскопа</h1>
+        <div id="padre"></div>
+    </section>
+
+    <script type="text/javascript">
+        /*Gyroscopy*/
+            
         
-<script type="text/javascript">
-
-/*Gyroscopy*/
-    
-
-function initGyroscope() {
-
-    const padre = document.getElementById("padre");
-
-    const MAX_SMOOTH = 5;
-
-    const data = {
-        alpha: new Array(MAX_SMOOTH).fill(0),
-        beta: new Array(MAX_SMOOTH).fill(0),
-        gamma: new Array(MAX_SMOOTH).fill(0)
-    };
-
-    function mean(values) {
-        return values.reduce((sum, value) => sum + value, 0) / values.length;
-    }
-
-    function showWarning(message) {
-        padre.innerHTML = "";
-
-        padre.insertAdjacentHTML(
-            "beforeend",
-            `
-            <span class="warning">${message}</span>
-            <object
-                id="zigzag-doesnt-work"
-                data="svg/zigzag-doesnt-work.svg"
-                type="image/svg+xml">
-            </object>
-            `
-        );
-    }
-    
-    function setGyroError(isError) {
-        const sec5 = document.getElementById("sec5");
-        const h1 = document.querySelectorAll("h1");
-
-        if (sec5) {
-            sec5.classList.toggle("td-red", isError);
-        }
-
-        h1.forEach(element => {
-            element.classList.toggle("td-white", isError);
-        });
-    }
-
-    if (!window.DeviceOrientationEvent) {
-
-        setGyroError(true);
-        showWarning("Гироскоп не поддерживается");
-        return;
-    }
-
-    function processGyro(event) {
-
-        if (
-            event.alpha === null ||
-            event.beta === null ||
-            event.gamma === null
-        ) {
-            setGyroError(true);
-            showWarning("Данные гироскопа недоступны");
-            return;
-        }
-
-        setGyroError(false);
+        function initGyroscope() {
         
-        // Создаём HTML-разметку при первом получении данных
-        if (!document.getElementById("alpha")) {
-
-            padre.innerHTML = "";
-
-            padre.insertAdjacentHTML(
-                "beforeend",
-                `
-                <span class="warning">Гироскоп работает!</span>
-                <span id="alpha"></span>
-                <span id="beta"></span>
-                <span id="gamma"></span>
-                <div id="relief"></div>
-                `
+            const padre = document.getElementById("padre");
+        
+            const MAX_SMOOTH = 5;
+        
+            const data = {
+                
+                beta: new Array(MAX_SMOOTH).fill(0)
+                
+            };
+        
+            function mean(values) {
+                return values.reduce((sum, value) => sum + value, 0) / values.length;
+            }
+        
+            function showWarning(message) {
+                padre.innerHTML = "";
+        
+                padre.insertAdjacentHTML(
+                    "beforeend",
+                    `
+                    <span class="warning">${message}</span>
+                    <object
+                        id="zigzag-doesnt-work"
+                        data="svg/zigzag-doesnt-work.svg"
+                        type="image/svg+xml">
+                    </object>
+                    `
+                );
+            }
+            
+            function setGyroError(isError) {
+                const sec5 = document.getElementById("sec5");
+                const h1 = document.querySelectorAll("h1");
+        
+                if (sec5) {
+                    sec5.classList.toggle("td-red", isError);
+                }
+        
+                h1.forEach(element => {
+                    element.classList.toggle("td-white", isError);
+                });
+            }
+        
+            if (!window.DeviceOrientationEvent) {
+        
+                setGyroError(true);
+                showWarning("Гироскоп не поддерживается");
+                return;
+            }
+        
+            function processGyro(event) {
+        
+                if (
+                
+                    event.beta === null 
+                ) {
+                    setGyroError(true);
+                    showWarning("Данные гироскопа недоступны");
+                    return;
+                }
+        
+                setGyroError(false);
+                
+                // Создаём HTML-разметку при первом получении данных
+                if (!document.getElementById("beta")) {
+        
+                    padre.innerHTML = "";
+        
+                    padre.insertAdjacentHTML(
+                        "beforeend",
+                        `
+                        <span class="warning">Гироскоп работает! Чтобы сложить или разложить изображение наклоните устройство вперёд или назад вокруг оси X.</span>
+                        
+                        <span id="beta"></span>
+                        
+                        <div id="relief"></div>
+                        `
+                    );
+        
+                    const folded = new OriDomi("#relief", {
+                        touchEnabled: false,
+                        vPanels: 8,
+                        speed: 5,
+                        perspective: 1000,
+                        maxAngle: 45
+                    });
+        
+                    padre.gyroFolded = folded;
+                }
+        
+                
+                data.beta.shift();
+                
+        
+                
+                data.beta.push(event.beta);
+                
+        
+                
+                const beta = mean(data.beta);
+                
+        
+                
+        
+                document.getElementById("beta").textContent =
+                    "Beta: " + beta.toFixed(2);
+        
+                
+        
+                padre.gyroFolded.accordion(beta);
+            }
+        
+            window.addEventListener(
+                "deviceorientation",
+                processGyro,
+                true
             );
-
-            const folded = new OriDomi("#relief", {
-                touchEnabled: false,
-                vPanels: 8,
-                speed: 5,
-                perspective: 1000,
-                maxAngle: 45
-            });
-
-            padre.gyroFolded = folded;
         }
-
-        data.alpha.shift();
-        data.beta.shift();
-        data.gamma.shift();
-
-        data.alpha.push(event.alpha);
-        data.beta.push(event.beta);
-        data.gamma.push(event.gamma);
-
-        const alpha = mean(data.alpha);
-        const beta = mean(data.beta);
-        const gamma = mean(data.gamma);
-
-        document.getElementById("alpha").textContent =
-            "Alpha: " + alpha.toFixed(2);
-
-        document.getElementById("beta").textContent =
-            "Beta: " + beta.toFixed(2);
-
-        document.getElementById("gamma").textContent =
-            "Gamma: " + gamma.toFixed(2);
-
-        padre.gyroFolded.accordion(beta);
-    }
-
-    window.addEventListener(
-        "deviceorientation",
-        processGyro,
-        true
-    );
-}
-
-initGyroscope();  
         
+        initGyroscope();
     </script>
     <!--1r Llibreria JQuery 3.3.1-->
 
     <script src="https://code.jquery.com/jquery-3.3.1.min.js" integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8=" crossorigin="anonymous"></script>
 </body>
+
 </html>
