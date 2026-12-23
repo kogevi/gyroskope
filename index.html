@@ -4,7 +4,6 @@
 	<meta charset="utf-8">
 	<title>Gyroscope</title>
 	<meta name="viewport" content="width=device-width, user-scalable=no">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/gridlex/2.7.1/gridlex.min.css">
 	<script src="https://cdn.jsdelivr.net/npm/oridomi@1.1.2/oridomi.min.js"></script>
 	<style>
 		html{
@@ -78,122 +77,121 @@
 <body>
 
 	<section id="sec5">
-		<h1 id="title5">Проверка гироскопа</h1>
-		<div id="zigzag"></div>
+		<h1>Проверка гироскопа</h1>
+		<div id="padre"></div>
 	</section>
 
 	<script type="text/javascript">
 		/*Gyroscopy*/
 		            
 		        
-		function initGyroscope() {
-    
-        const padre = document.getElementById("zigzag");
-    
-        const MAX_SMOOTH = 5;
-    
-        const data = {
-            
-            beta: new Array(MAX_SMOOTH).fill(0)
-            
-        };
-    
-       function mean(values) {
-            return values.reduce((sum, value) => sum + value, 0) / values.length;
-        }
-    
-        function showWarning(message) {        padre.innerHTML = "";
-    
-            padre.insertAdjacentHTML(
-                "beforeend",
-                `
-                <div class="grid-noGutter">
-                <div class="col-6_xs-12_sm-12_md-12">
-                    <span class="warning">${message}</span>
-                    <object
-                        id="zigzag-doesnt-work"
-                        data="svg/zigzag-doesnt-work.svg"
-                        type="image/svg+xml">
-                    </object>
-                </div>
-                </div>
-                `
-            );
-        }
-        
-        function setGyroError(isError) {
-            const sec5 = document.getElementById("sec5");
-            const title5 = document.getElementById("title5"); 
-           if (sec5) {
-                sec5.classList.toggle("td-red", isError);
-           }
-    
-            title5.forEach(element => {
-                element.classList.toggle("td-white", isError);
-            });
-        }
-    
-        if (!window.DeviceOrientationEvent) {
+		        function initGyroscope() {
 		        
-		    setGyroError(true);
-		    showWarning("Гироскоп не поддерживается");
-		    return;
-		}
+		            const padre = document.getElementById("padre");
 		        
-		function processGyro(event) {
+		            const MAX_SMOOTH = 5;
 		        
-		    if (event.beta === null) {
-		        setGyroError(true);
-		        showWarning("Данные гироскопа недоступны");
-		        return;
-		    
-		    setGyroError(false);
-		    
-	   // Создаём HTML-разметку при первом получении данных
-		
-        
-        if (!document.getElementById("beta")) 
-		    padre.innerHTML = "";
+		            const data = {
+		                
+		                beta: new Array(MAX_SMOOTH).fill(0)
+		                
+		            };
 		        
-	    padre.insertAdjacentHTML(
-		       "beforeend",
-		        `
-		        <div class="col-12">  
-                  <span class="warning">Гироскоп работает! Чтобы сложить или разложить изображение наклоните устройство вперёд или назад вокруг оси X.</span>
-		          <span id="beta"></span>
-		          <div id="relief"></div>
-                </div>
-
-		        `
-		    );
+		            function mean(values) {
+		                return values.reduce((sum, value) => sum + value, 0) / values.length;
+		            }
 		        
-		    const folded = new OriDomi("#relief", {
-		        touchEnabled: false,
-		        vPanels: 8,
-	            speed: 2,
-		        perspective: 1000,
-		        maxAngle: 45
-		    });
+		            function showWarning(message) {
+		                padre.innerHTML = "";
 		        
-		    padre.gyroFolded = folded;
-		
-		    data.beta.shift();
-		    data.beta.push(event.beta);
-		    const beta = mean(data.beta);
-		    document.getElementById("beta").textContent =
-		    "Beta: " + beta.toFixed(2); 
+		                padre.insertAdjacentHTML(
+		                    "beforeend",
+		                    `
+		                    <span class="warning">${message}</span>
+		                    <object
+		                        id="zigzag-doesnt-work"
+		                        data="svg/zigzag-doesnt-work.svg"
+		                        type="image/svg+xml">
+		                    </object>
+		                    `
+		                );
+		            }
+		            
+		            function setGyroError(isError) {
+		                const sec5 = document.getElementById("sec5");
+		                const h1 = document.querySelectorAll("h1");
 		        
-		    padre.gyroFolded.accordion(beta);
-		}
+		                if (sec5) {
+		                    sec5.classList.toggle("td-red", isError);
+		                }
 		        
-		window.addEventListener(
-		  "deviceorientation",
-		  processGyro,
-		  true
-		  );
-        }
+		                h1.forEach(element => {
+		                    element.classList.toggle("td-white", isError);
+		                });
+		            }
 		        
-        initGyroscope();
+		            if (!window.DeviceOrientationEvent) {
+		        
+		                setGyroError(true);
+		                showWarning("Гироскоп не поддерживается");
+		                return;
+		            }
+		        
+		            function processGyro(event) {
+		        
+		                if (
+		                
+		                    event.beta === null 
+		                ) {
+		                    setGyroError(true);
+		                    showWarning("Данные гироскопа недоступны");
+		                    return;
+		                }
+		        
+		                setGyroError(false);
+		                
+		                // Создаём HTML-разметку при первом получении данных
+		                if (!document.getElementById("beta")) {
+		        
+		                    padre.innerHTML = "";
+		        
+		                    padre.insertAdjacentHTML(
+		                        "beforeend",
+		                        `
+		                        <span class="warning">Гироскоп работает! Чтобы сложить или разложить изображение наклоните устройство вперёд или назад вокруг оси X.</span>
+		                        <span id="beta"></span>
+		                        <div id="relief"></div>
+		                        `
+		                    );
+		        
+		                    const folded = new OriDomi("#relief", {
+		                        touchEnabled: false,
+		                        vPanels: 8,
+		                        speed: 2,
+		                        perspective: 1000,
+		                        maxAngle: 45
+		                    });
+		        
+		                    padre.gyroFolded = folded;
+		                }
+		        
+		                data.beta.shift();
+		                data.beta.push(event.beta);
+		                const beta = mean(data.beta);
+		                document.getElementById("beta").textContent =
+		                    "Beta: " + beta.toFixed(2); 
+		        
+		                padre.gyroFolded.accordion(beta);
+		            }
+		        
+		            window.addEventListener(
+		                "deviceorientation",
+		                processGyro,
+		                true
+		            );
+		        }
+		        
+		        initGyroscope();
 		
 	</script>
 	<!--1r Llibreria JQuery 3.3.1-->
